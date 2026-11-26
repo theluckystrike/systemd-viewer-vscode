@@ -1,0 +1,23 @@
+[Unit]
+Description=Acme Billing API Worker Service
+Documentation=https://internal.acme.example/runbooks/api-worker
+After=network-online.target postgresql.service redis.service
+Requires=postgresql.service
+Wants=network-online.target redis.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/srv/acme/api-worker
+EnvironmentFile=/etc/acme/api-worker.env
+ExecStart=/usr/bin/node /srv/acme/api-worker/server.js --port 8080
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=yes
+ProtectSystem=strict
+PrivateTmp=yes
+ReadWritePaths=/var/log/acme
+
+[Install]
+WantedBy=multi-user.target

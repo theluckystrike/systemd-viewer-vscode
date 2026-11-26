@@ -1,0 +1,323 @@
+{
+  "name": "zovo-systemd-viewer",
+  "displayName": "Systemd Unit & Service Viewer",
+  "description": "Open systemd .service, .timer, .socket, .mount and .target files in VS Code: directive table, dependency graph, OnCalendar preview and hardening score, offline.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/systemd-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/systemd-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/systemd-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "systemd",
+    "service",
+    "timer",
+    "socket",
+    "linux",
+    "devops",
+    "hardening",
+    "unit"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-systemd.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-systemd.viewer",
+        "displayName": "Systemd Unit & Service Viewer",
+        "selector": [
+          {
+            "filenamePattern": "*.service"
+          },
+          {
+            "filenamePattern": "*.timer"
+          },
+          {
+            "filenamePattern": "*.socket"
+          },
+          {
+            "filenamePattern": "*.mount"
+          },
+          {
+            "filenamePattern": "*.target"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoSystemd.openWith",
+        "title": "Open in Systemd Unit & Service Viewer",
+        "category": "Systemd Unit & Service Viewer",
+        "icon": "$(server-process)"
+      },
+      {
+        "command": "zovoSystemd.openSample",
+        "title": "Open the Sample Systemd Service",
+        "category": "Systemd Unit & Service Viewer"
+      },
+      {
+        "command": "zovoSystemd.openWalkthrough",
+        "title": "Get Started",
+        "category": "Systemd Unit & Service Viewer"
+      },
+      {
+        "command": "zovoSystemd.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Systemd Unit & Service Viewer"
+      },
+      {
+        "command": "zovoSystemd.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Systemd Unit & Service Viewer"
+      },
+      {
+        "command": "zovoSystemd.auditHardening",
+        "title": "Audit systemd security hardening (Pro, 1 free try)",
+        "category": "Systemd Unit & Service Viewer"
+      },
+      {
+        "command": "zovoSystemd.diffUnits",
+        "title": "Compare two systemd unit files (Pro, 1 free try)",
+        "category": "Systemd Unit & Service Viewer"
+      },
+      {
+        "command": "zovoSystemd.exportUnitDocs",
+        "title": "Export unit docs and dependency table (Pro, 1 free try)",
+        "category": "Systemd Unit & Service Viewer"
+      },
+      {
+        "command": "zovoSystemd.zovoPro.auditHardening",
+        "title": "Zovo Pro: Audit systemd security hardening"
+      },
+      {
+        "command": "zovoSystemd.zovoPro.diffUnits",
+        "title": "Zovo Pro: Compare two systemd unit files"
+      },
+      {
+        "command": "zovoSystemd.zovoPro.exportUnitDocs",
+        "title": "Zovo Pro: Export unit docs and dependency table"
+      },
+      {
+        "command": "zovoSystemd.zovoTitle.auditHardening",
+        "title": "Zovo Pro: Audit systemd security hardening"
+      },
+      {
+        "command": "zovoSystemd.zovoTitle.diffUnits",
+        "title": "Zovo Pro: Compare two systemd unit files"
+      },
+      {
+        "command": "zovoSystemd.zovoTitle.exportUnitDocs",
+        "title": "Zovo Pro: Export unit docs and dependency table"
+      },
+      {
+        "command": "zovoSystemd.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSystemd.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSystemd.unlockWithSponsors",
+        "title": "I already paid: unlock with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSystemd.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSystemd.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSystemd.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSystemd.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoSystemd.zovoTitle.auditHardening",
+          "when": "activeCustomEditorId == 'zovo-systemd.viewer' && config.zovoSystemd.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoSystemd.zovoTitle.diffUnits",
+          "when": "activeCustomEditorId == 'zovo-systemd.viewer' && config.zovoSystemd.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoSystemd.zovoTitle.exportUnitDocs",
+          "when": "activeCustomEditorId == 'zovo-systemd.viewer' && config.zovoSystemd.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoSystemd.openWith",
+          "when": "resourceFilename =~ /\\.(service|timer|socket|mount|target)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoSystemd.zovoPro.auditHardening",
+          "when": "resourceFilename =~ /\\.(service|timer|socket|mount|target)$/i && !explorerResourceIsFolder && config.zovoSystemd.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoSystemd.zovoPro.diffUnits",
+          "when": "resourceFilename =~ /\\.(service|timer|socket|mount|target)$/i && !explorerResourceIsFolder && config.zovoSystemd.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoSystemd.zovoPro.exportUnitDocs",
+          "when": "resourceFilename =~ /\\.(service|timer|socket|mount|target)$/i && !explorerResourceIsFolder && config.zovoSystemd.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoSystemd.auditHardening",
+          "when": "config.zovoSystemd.showProTools"
+        },
+        {
+          "command": "zovoSystemd.diffUnits",
+          "when": "config.zovoSystemd.showProTools"
+        },
+        {
+          "command": "zovoSystemd.exportUnitDocs",
+          "when": "config.zovoSystemd.showProTools"
+        },
+        {
+          "command": "zovoSystemd.zovoPro.auditHardening",
+          "when": "false"
+        },
+        {
+          "command": "zovoSystemd.zovoPro.diffUnits",
+          "when": "false"
+        },
+        {
+          "command": "zovoSystemd.zovoPro.exportUnitDocs",
+          "when": "false"
+        },
+        {
+          "command": "zovoSystemd.zovoTitle.auditHardening",
+          "when": "false"
+        },
+        {
+          "command": "zovoSystemd.zovoTitle.diffUnits",
+          "when": "false"
+        },
+        {
+          "command": "zovoSystemd.zovoTitle.exportUnitDocs",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Systemd Unit & Service Viewer",
+      "properties": {
+        "zovoSystemd.maxFileMB": {
+          "type": "number",
+          "default": 8,
+          "minimum": 1,
+          "maximum": 64,
+          "description": "Files up to this size open in Systemd Unit & Service Viewer."
+        },
+        "zovoSystemd.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Directives shown on one page of the unit table."
+        },
+        "zovoSystemd.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (hardening audit, unit diff and docs export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoSystemd.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 systemd unit files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoSystemd.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.sysdview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoSystemd.start",
+        "title": "Get started with Systemd Unit & Service Viewer",
+        "description": "Inspect systemd .service, .timer, .socket, .mount and .target files in VS Code: directive table, dependency graph, OnCalendar preview and security hardening score, offline.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a systemd unit file",
+            "description": "Click any *.service, *.timer, *.socket, *.mount or *.target file in the Explorer, or run Open in Systemd Unit & Service Viewer on any open unit file.\n[Open the sample systemd service](command:zovoSystemd.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A systemd service unit open in the viewer showing section directives, dependency graph and security hardening scorecard."
+            },
+            "completionEvents": [
+              "onCommand:zovoSystemd.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
